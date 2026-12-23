@@ -1,27 +1,40 @@
-
 server:
-  port: ${PORT:2333}
+  port: 2333
   address: 0.0.0.0
 
 lavalink:
   server:
-    password: ${LAVALINK_PASSWORD}
+    password: "${LAVALINK_PASSWORD}"
     sources:
       youtube: false
-      bandcamp: true
       soundcloud: true
+      bandcamp: true
       twitch: true
       vimeo: true
       http: true
       local: false
+    filters:
+      volume: true
+      equalizer: true
+      karaoke: true
+      timescale: true
+      tremolo: true
+      vibrato: true
+      rotation: true
+      distortion: true
+      channelMix: true
+      lowPass: true
     bufferDurationMs: 400
     frameBufferDurationMs: 5000
+    opusEncodingQuality: 10
+    resamplingQuality: LOW
+    trackStuckThresholdMs: 10000
+    useSeekGhosting: true
     youtubePlaylistLoadLimit: 6
     playerUpdateInterval: 5
-    gc-warnings: true
 
-logging:
-  level:
-    root: INFO
-    lavalink: INFO
-    
+plugins:
+  - dependency: "dev.lavalink.youtube:youtube-plugin:1.13.5"
+    snapshot: false
+
+pluginsDir: "./plugins"
